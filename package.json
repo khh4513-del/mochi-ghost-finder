@@ -22,6 +22,7 @@
   },
   "build": {
     "appId": "com.mochi.ghostfinder",
+    "afterPack": "build/after-pack.js",
     "productName": "모치의 귀신 파인더",
     "directories": {
       "output": "dist",
@@ -62,7 +63,7 @@
     "mac": {
       "icon": "build/icon.png",
       "category": "public.app-category.games",
-      "identity": "-",
+      "identity": null,
       "target": [
         { "target": "dmg", "arch": ["arm64", "x64"] },
         { "target": "zip", "arch": ["arm64", "x64"] }
