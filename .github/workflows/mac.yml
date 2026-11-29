@@ -1,0 +1,33 @@
+# 맥용 빌드: 윈도우에서는 맥 앱을 만들 수 없어서 GitHub의 맥 서버에서 빌드해
+# 같은 버전의 릴리스(vX.Y.Z)에 dmg/zip/latest-mac.yml을 올립니다.
+# 실행: GitHub > Actions > Mac build > Run workflow (태그 입력, 예: v1.2.0)
+name: Mac build
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: '올릴 릴리스 태그 (예: v1.2.0)'
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  mac:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci
+      - run: npm run dist:mac
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      - name: Upload to release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release upload "${{ inputs.tag }}" \
+            dist/*.dmg dist/*.zip dist/*.blockmap dist/latest-mac.yml --clobber

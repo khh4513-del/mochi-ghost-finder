@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#14366c"/>
+      <stop offset="1" stop-color="#050d1a"/>
+    </linearGradient>
+    <linearGradient id="gh" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e6faff"/>
+      <stop offset="1" stop-color="#4fd8ff"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.45" cy="0.45" r="0.55">
+      <stop offset="0" stop-color="#4fd8ff" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#4fd8ff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="16" y="16" width="480" height="480" rx="110" fill="url(#bg)" stroke="#3b8bff" stroke-width="10"/>
+  <circle cx="236" cy="250" r="200" fill="url(#glow)"/>
+  <!-- 유령 -->
+  <path d="M126 220 A110 110 0 0 1 346 220 L346 392 L318 364 L290 394 L262 364 L236 394 L208 364 L180 394 L152 364 L126 392 Z" fill="url(#gh)"/>
+  <ellipse cx="194" cy="222" rx="19" ry="26" fill="#0a1830"/>
+  <ellipse cx="276" cy="222" rx="19" ry="26" fill="#0a1830"/>
+  <ellipse cx="236" cy="282" rx="16" ry="12" fill="#0a1830" opacity=".8"/>
+  <!-- 돋보기 -->
+  <circle cx="360" cy="330" r="62" fill="#3b8bff" fill-opacity=".35" stroke="#ffffff" stroke-width="22"/>
+  <line x1="406" y1="376" x2="456" y2="426" stroke="#ffffff" stroke-width="32" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,110 @@
+// 파스모포비아 유령 데이터 (나무위키 'Phasmophobia/유령' 2026-11-22 판 기준으로 정리)
+// 증거 키: emf, box, uv, orb, writing, freezing, dots
+// speed: points = 고정 속도(m/s), ranges = 연속 범위 [최소, 최대]. 시야 가속(LOS) 전 기본 속도 기준.
+//        unknown = 자료 없음(발소리로 판단하지 않음), any = 미믹처럼 무엇이든 가능
+// forced: 증거 제한 난이도(악몽 이상)에서도 반드시 나오는 고정 증거
+
+window.EVIDENCE = [
+  { key: 'emf', name: 'EMF 5', icon: '📡' },
+  { key: 'box', name: '주파수', icon: '📻' },
+  { key: 'uv', name: '자외선(지문)', icon: '🖐' },
+  { key: 'orb', name: '고스트 오브', icon: '🔵' },
+  { key: 'writing', name: '고스트 라이팅', icon: '📖' },
+  { key: 'freezing', name: '서늘한 온도', icon: '❄' },
+  { key: 'dots', name: 'D.O.T.S', icon: '✳' },
+];
+
+window.GHOSTS = [
+  { id: 'spirit', name: '스피릿', en: 'Spirit', ev: ['emf', 'box', 'writing'], speed: { points: [1.7] }, tip: '향초 맞으면 180초간 헌팅 안 함' },
+  { id: 'wraith', name: '레이스', en: 'Wraith', ev: ['emf', 'box', 'dots'], speed: { points: [1.7] }, tip: '소금을 밟지 않음 · 플레이어에게 순간이동해 EMF 2를 남김' },
+  { id: 'phantom', name: '팬텀', en: 'Phantom', ev: ['box', 'uv', 'dots'], speed: { points: [1.7] }, tip: '실체화 때 사진 찍으면 모습이 사라짐 · 헌팅 중 깜빡임이 길어 잘 안 보임' },
+  { id: 'poltergeist', name: '폴터가이스트', en: 'Poltergeist', ev: ['box', 'uv', 'writing'], speed: { points: [1.7] }, tip: '물건을 자주·멀리, 한꺼번에 던짐' },
+  { id: 'banshee', name: '밴시', en: 'Banshee', ev: ['uv', 'orb', 'dots'], speed: { points: [1.7] }, tip: '목표 한 명만 노림 · 마이크에 특유의 비명 · 여성 모델만 등장' },
+  { id: 'jinn', name: '진', en: 'Jinn', ev: ['emf', 'uv', 'freezing'], speed: { points: [1.7, 2.5] }, tip: '퓨즈가 켜져 있으면 플레이어를 보고 급가속 · 퓨즈를 내리지 않음' },
+  { id: 'mare', name: '메어', en: 'Mare', ev: ['box', 'orb', 'writing'], speed: { points: [1.7] }, tip: '어두우면 60%, 밝으면 40%에서 헌팅 · 전등을 켜지 않고 자주 깸' },
+  { id: 'revenant', name: '레버넌트', en: 'Revenant', ev: ['orb', 'writing', 'freezing'], speed: { points: [1.0, 3.0] }, tip: '평소엔 매우 느리고, 플레이어를 발견하면 매우 빠름' },
+  { id: 'shade', name: '셰이드', en: 'Shade', ev: ['emf', 'writing', 'freezing'], speed: { points: [1.7] }, tip: '정신력 35%에서 헌팅 · 같은 방에 사람이 있으면 헌팅·EMF 3+ 행동 안 함' },
+  { id: 'demon', name: '데몬', en: 'Demon', ev: ['uv', 'writing', 'freezing'], speed: { points: [1.7] }, tip: '70%에서 헌팅, 능력으로 언제든 헌팅 · 향초 후 60초 · 십자가 범위 +50%' },
+  { id: 'yurei', name: '유레이', en: 'Yurei', ev: ['orb', 'freezing', 'dots'], speed: { points: [1.7] }, tip: '문을 빠르게 쾅 닫음 · 향초 맞으면 곧장 유령방으로 돌아감' },
+  { id: 'oni', name: '오니', en: 'Oni', ev: ['emf', 'freezing', 'dots'], speed: { points: [1.7] }, tip: '안개화(입김) 이벤트 안 함 · 헌팅 중 모습이 잘 보임 · 이벤트 정신력 20%' },
+  { id: 'yokai', name: '요괴', en: 'Yokai', ev: ['box', 'orb', 'dots'], speed: { points: [1.7] }, tip: '근처에서 떠들면 80%에서 헌팅 · 헌팅 중 2.5m 안의 전자기기만 인식' },
+  { id: 'hantu', name: '한투', en: 'Hantu', ev: ['uv', 'orb', 'freezing'], forced: ['freezing'], speed: { ranges: [[1.4, 2.7]] }, tip: '추울수록 빠름(가속 없음) · 퓨즈 꺼지면 헌팅 중 입김 · 퓨즈를 켜지 않음' },
+  { id: 'goryo', name: '고료', en: 'Goryo', ev: ['emf', 'uv', 'dots'], forced: ['dots'], speed: { points: [1.7] }, tip: 'D.O.T.S가 방 밖 캠코더로만 보임 · 로밍 5m, 유령방을 옮기지 않음' },
+  { id: 'myling', name: '마일링', en: 'Myling', ev: ['emf', 'uv', 'writing'], speed: { points: [1.7] }, tip: '헌팅 발소리가 들리는 범위가 좁음 · 마이크 소리가 많음' },
+  { id: 'onryo', name: '원령', en: 'Onryo', ev: ['box', 'orb', 'freezing'], speed: { points: [1.7] }, tip: '60%에서 헌팅 · 불꽃 3개가 꺼지면 강제 헌팅 · 불꽃이 헌팅을 막음' },
+  { id: 'twins', name: '트윈스', en: 'The Twins', ev: ['emf', 'box', 'freezing'], speed: { points: [1.5, 1.9] }, tip: '짧은 시간에 상호작용을 연달아 2번 · 헌팅마다 속도가 다름' },
+  { id: 'raiju', name: '라이주', en: 'Raiju', ev: ['emf', 'orb', 'dots'], speed: { points: [1.7, 2.5] }, tip: '켜진 전자기기 근처에서 빨라짐 · 전자기기가 있으면 65%에서 헌팅' },
+  { id: 'obake', name: '오바케', en: 'Obake', ev: ['emf', 'uv', 'orb'], forced: ['uv'], speed: { points: [1.7] }, tip: '6손가락 지문, 스위치에 2손가락 · 지문이 빨리 사라짐 · 헌팅 중 모습이 바뀜' },
+  { id: 'mimic', name: '미믹', en: 'The Mimic', ev: ['box', 'uv', 'freezing'], fakeOrb: true, speed: { any: true }, tip: '증거 3개 + 가짜 고스트 오브 · 다른 유령의 능력·속도를 흉내' },
+  { id: 'moroi', name: '모로이', en: 'Moroi', ev: ['box', 'writing', 'freezing'], forced: ['box'], speed: { ranges: [[1.4, 2.25]] }, tip: '정신력이 낮을수록 빠름 · 주파수 대답 후 정신력이 계속 깎임' },
+  { id: 'deogen', name: '데오겐', en: 'Deogen', ev: ['box', 'writing', 'dots'], forced: ['box'], speed: { points: [0.4, 3.0] }, tip: '40%에서 헌팅 · 숨어도 찾아옴 · 멀면 3.0, 가까우면 0.4 m/s · 1m 안에서 신음' },
+  { id: 'thaye', name: '타예', en: 'Thaye', ev: ['orb', 'writing', 'dots'], speed: { ranges: [[1.0, 2.75]] }, tip: '유령방에 오래 머물수록 나이를 먹어 느려지고 덜 공격적 (75%→15%)' },
+  { id: 'dayan', name: '다얀', en: 'Dayan', ev: ['emf', 'box', 'orb'], speed: { points: [1.12, 1.7, 2.25] }, tip: '근처에서 움직이면 빨라지고(60%) 멈추면 느려짐(45%) · 여성 모델만 등장' },
+  { id: 'gallu', name: '갈루', en: 'Gallu', ev: ['emf', 'box', 'uv'], speed: { points: [1.36, 1.7, 1.96] }, tip: '보호 장비에 격노(빠름·60%·소금 안 밟음) → 헌팅 후 약화(느림·40%)' },
+  { id: 'obambo', name: '오밤보', en: 'Obambo', ev: ['uv', 'writing', 'dots'], speed: { points: [1.45, 1.96] }, tip: '2분마다 차분(10%·느림) ↔ 공격적(65%·빠름) 상태 전환' },
+  { id: 'deildegast', name: '데일드가스트', en: 'Deildegast', ev: ['emf', 'writing', 'dots'], speed: { ranges: [[0.4, 3.0]] }, tip: '처음엔 3 m/s · 제자리에서 벗어난 물건이 많을수록 느려짐(최대 26개)' },
+  { id: 'aswang', name: '아스왕', en: 'Aswang', ev: ['writing', 'freezing', 'dots'], speed: { points: [1.7] }, tip: '시야 가속이 약 8초 만에 최대 · 유령이 은신처에 들어오면 사냥이 끝남' },
+  { id: 'kormos', name: '코르모스', en: 'Kormos', ev: ['box', 'uv', 'orb'], speed: { unknown: true }, tip: '앞을 거의 못 보고 소리로 추적 · 따라오는 이벤트(안개화 등)를 안 함' },
+];
+
+// 정황 증거
+// type: 'only'   → 목록에 있는 유령만 남김 (확정 단서)
+//       'exclude'→ 목록의 유령 제외
+//       'hint'   → 목록 유령에 가산점 (가능성 높음)
+window.OBSERVATIONS = [
+  { group: '확정 단서', id: 'six_finger', type: 'only', ghosts: ['obake'], label: '6손가락 지문 / 스위치에 2손가락 지문' },
+  { group: '확정 단서', id: 'shapeshift', type: 'only', ghosts: ['obake'], label: '헌팅 중 유령 모습이 바뀜' },
+  { group: '확정 단서', id: 'scream', type: 'only', ghosts: ['banshee', 'mimic'], label: '마이크·사운드 레코더에 특유의 비명' },
+  { group: '확정 단서', id: 'photo_vanish', type: 'only', ghosts: ['phantom', 'mimic'], label: '실체화 중 사진 찍자 유령 모습이 사라짐' },
+  { group: '확정 단서', id: 'breath', type: 'only', ghosts: ['hantu', 'mimic'], label: '헌팅 중 유령 입김(퓨즈 OFF)' },
+  { group: '확정 단서', id: 'deogen_breath', type: 'only', ghosts: ['deogen', 'mimic'], label: '1m 안에서 주파수에 신음·거친 숨소리' },
+  { group: '확정 단서', id: 'dots_cam', type: 'only', ghosts: ['goryo', 'mimic'], label: 'D.O.T.S가 캠코더로만 보이고 맨눈엔 안 보임' },
+  { group: '확정 단서', id: 'smudge_60', type: 'only', ghosts: ['demon', 'mimic'], label: '향초 맞힌 뒤 60~90초 사이에 헌팅' },
+  { group: '확정 단서', id: 'hunt_70', type: 'only', ghosts: ['demon', 'yokai', 'thaye', 'kormos', 'banshee', 'mimic'], label: '평균 정신력 70% 이상에서 헌팅 (저주템 X)' },
+  { group: '확정 단서', id: 'hide_end', type: 'only', ghosts: ['aswang', 'mimic'], label: '유령이 은신처에 들어오자 사냥이 바로 끝남' },
+  { group: '확정 단서', id: 'extra_orb', type: 'only', ghosts: ['mimic'], label: '증거 3개를 다 찾았는데 오브가 또 나옴' },
+
+  { group: '제외 단서', id: 'male_model', type: 'exclude', ghosts: ['banshee', 'dayan'], label: '유령이 남성 모델 (밴시·다얀은 여성만)' },
+  { group: '제외 단서', id: 'salt_step', type: 'exclude', ghosts: ['wraith'], label: '유령이 소금을 밟음' },
+  { group: '제외 단서', id: 'breaker_on', type: 'exclude', ghosts: ['hantu'], label: '유령이 퓨즈(차단기)를 올림' },
+  { group: '제외 단서', id: 'breaker_off', type: 'exclude', ghosts: ['jinn'], label: '유령이 퓨즈(차단기)를 내림' },
+  { group: '제외 단서', id: 'airball', type: 'exclude', ghosts: ['oni', 'kormos'], label: '안개화(입김) 이벤트 발생' },
+  { group: '제외 단서', id: 'follow_event', type: 'exclude', ghosts: ['kormos'], label: '실체화한 유령이 다가와 따라옴' },
+  { group: '제외 단서', id: 'smudge_early', type: 'exclude', ghosts: ['spirit'], label: '향초 맞힌 뒤 180초 이내에 헌팅' },
+  { group: '제외 단서', id: 'hide_killed', type: 'exclude', ghosts: ['aswang'], label: '은신처 안에 숨어 있던 사람이 죽음' },
+  { group: '제외 단서', id: 'hide_passed', type: 'exclude', ghosts: ['deogen'], label: '숨어 있었더니 유령이 못 찾고 지나감' },
+  { group: '제외 단서', id: 'shade_together', type: 'exclude', ghosts: ['shade'], label: '같은 방에 사람이 있는데 헌팅/물건 던짐' },
+
+  { group: '행동 단서', id: 'multi_throw', type: 'hint', ghosts: ['poltergeist'], label: '물건을 자주·멀리, 한꺼번에 던짐' },
+  { group: '행동 단서', id: 'light_off', type: 'hint', ghosts: ['mare'], label: '전등을 켜지 않고 자주 깸 / 켠 불을 바로 끔' },
+  { group: '행동 단서', id: 'door_slam', type: 'hint', ghosts: ['yurei'], label: '문을 빠르게 쾅 닫음 (쿵 소리 1번)' },
+  { group: '행동 단서', id: 'low_activity', type: 'hint', ghosts: ['shade'], label: '활동이 매우 적음 / 낮은 정신력에서만 헌팅' },
+  { group: '행동 단서', id: 'two_places', type: 'hint', ghosts: ['twins'], label: '짧은 시간에 상호작용 2번 연달아 / 두 곳에서 동시에' },
+  { group: '행동 단서', id: 'flame_out', type: 'hint', ghosts: ['onryo'], label: '불꽃(초·라이터) 3개가 꺼진 뒤 헌팅' },
+  { group: '행동 단서', id: 'one_target', type: 'hint', ghosts: ['banshee'], label: '한 사람만 거리 상관없이 따라다님' },
+  { group: '행동 단서', id: 'teleport', type: 'hint', ghosts: ['wraith', 'phantom'], label: '갑자기 먼 곳의 플레이어 옆에서 EMF 2' },
+  { group: '행동 단서', id: 'stays_room', type: 'hint', ghosts: ['goryo'], label: '유령이 방을 거의 떠나지 않음' },
+  { group: '행동 단서', id: 'many_sounds', type: 'hint', ghosts: ['myling'], label: '마이크 소리가 유난히 많음' },
+  { group: '행동 단서', id: 'aging', type: 'hint', ghosts: ['thaye'], label: '시간이 갈수록 활동 감소 / 위자보드 나이가 늘어남' },
+  { group: '행동 단서', id: 'curse', type: 'hint', ghosts: ['moroi'], label: '주파수 대답 후 정신력이 계속 깎이고 빨리 헌팅' },
+  { group: '행동 단서', id: 'angry_tools', type: 'hint', ghosts: ['gallu'], label: '소금·십자가·향초를 쓸수록 공격적이 됨' },
+  { group: '행동 단서', id: 'state_swap', type: 'hint', ghosts: ['obambo'], label: '약 2분마다 차분 ↔ 공격적 상태가 바뀜' },
+  { group: '행동 단서', id: 'big_crucifix', type: 'hint', ghosts: ['demon'], label: '십자가가 넓은 범위(약 5m)에서 헌팅을 막음' },
+  { group: '행동 단서', id: 'smudge_return', type: 'hint', ghosts: ['yurei'], label: '향초 맞자 곧장 유령방으로 돌아감' },
+  { group: '행동 단서', id: 'talk_hunt', type: 'hint', ghosts: ['yokai'], label: '근처에서 떠들자 높은 정신력에서 헌팅' },
+  { group: '행동 단서', id: 'sprint_hunt', type: 'hint', ghosts: ['kormos'], label: '근처에서 뛰자 높은 정신력에서 헌팅' },
+
+  { group: '헌팅 중 움직임', id: 'item_slow', type: 'hint', ghosts: ['deildegast'], label: '처음엔 매우 빠르다가 물건을 옮길수록 느려짐' },
+  { group: '헌팅 중 움직임', id: 'fast_accel', type: 'hint', ghosts: ['aswang'], label: '보이자마자 시야 가속이 매우 빨리 붙음' },
+  { group: '헌팅 중 움직임', id: 'blind_ears', type: 'hint', ghosts: ['kormos'], label: '눈앞에서 못 보고, 뛰거나 걷는 소리 쪽으로 감' },
+  { group: '헌팅 중 움직임', id: 'rev_chase', type: 'hint', ghosts: ['revenant'], label: '평소 매우 느리다가 발견하면 매우 빠름' },
+  { group: '헌팅 중 움직임', id: 'deogen_move', type: 'hint', ghosts: ['deogen'], label: '숨어도 찾아오고, 멀리선 빠르다가 가까이 오면 기어가듯 느림' },
+  { group: '헌팅 중 움직임', id: 'cold_fast', type: 'hint', ghosts: ['hantu'], label: '추운 방에서 빠르고 따뜻한 방에서 느림' },
+  { group: '헌팅 중 움직임', id: 'electro_fast', type: 'hint', ghosts: ['raiju'], label: '켜진 전자기기 근처에서 빨라짐' },
+  { group: '헌팅 중 움직임', id: 'jinn_fast', type: 'hint', ghosts: ['jinn'], label: '퓨즈 ON, 나를 보자 갑자기 빨라짐' },
+  { group: '헌팅 중 움직임', id: 'move_fast', type: 'hint', ghosts: ['dayan'], label: '내가 움직이면 빨라지고 멈추면 느려짐' },
+  { group: '헌팅 중 움직임', id: 'quiet_steps', type: 'hint', ghosts: ['myling'], label: '발소리가 아주 가까이 와야 들림' },
+  { group: '헌팅 중 움직임', id: 'low_blink', type: 'hint', ghosts: ['phantom'], label: '헌팅 중 깜빡임이 길어 잘 안 보임' },
+  { group: '헌팅 중 움직임', id: 'visible_more', type: 'hint', ghosts: ['oni', 'deogen'], label: '헌팅 중 유령이 거의 계속 보임' },
+  { group: '헌팅 중 움직임', id: 'sanity_fast', type: 'hint', ghosts: ['moroi'], label: '정신력이 낮을수록 헌팅이 빨라짐' },
+];

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'">
+
+<title>모치의 귀신 파인더</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="titlebar">
+  <div class="brand"><span class="pulse"></span>모치의 귀신 파인더 <small id="appVer" class="ver"></small></div>
+  <div class="win-ctrl">
+    <label class="opacity" title="창 투명도">◐ <input id="opacity" type="range" min="40" max="100" value="96"></label>
+    <button id="compactBtn" class="icon-btn" title="게임용 미니 모드 (F7)">▣</button>
+    <button id="pinBtn" class="icon-btn" title="항상 위">📌</button>
+    <button id="minBtn" class="icon-btn" title="숨기기 (F10)">–</button>
+    <button id="closeBtn" class="icon-btn" title="닫기">✕</button>
+  </div>
+</header>
+
+<!-- 업데이트 알림 -->
+<div id="updateBar" class="update-bar" hidden></div>
+
+<!-- 게임용 미니 모드 -->
+<div id="compact" class="compact-view"></div>
+
+<main>
+  <!-- 난이도 / 초기화 -->
+  <section class="row top-row">
+    <div class="seg" id="evCount">
+      <span class="seg-label">주어지는 증거</span>
+      <button data-n="3" class="on">3</button><button data-n="2">2</button><button data-n="1">1</button><button data-n="0">0</button>
+    </div>
+    <button id="resetAll" class="ghost-btn">새 조사 ⟲</button>
+  </section>
+
+  <!-- 직접 증거 -->
+  <section class="panel">
+    <h2>직접 증거 <small id="evHint">클릭 또는 숫자패드 <kbd>1</kbd>~<kbd>7</kbd>: 발견 → 없음 → 미확인</small></h2>
+    <div class="ev-grid" id="evGrid"></div>
+  </section>
+
+  <!-- 발소리 -->
+  <section class="panel">
+    <h2>발소리 분석 <small>헌팅 중 발소리에 맞춰 <kbd>F8</kbd> / 버튼 탭</small></h2>
+    <div class="step-box">
+      <button id="tapBtn" class="tap-btn">
+        <span class="tap-speed" id="tapSpeed">--</span>
+        <span class="tap-unit">m/s</span>
+      </button>
+      <div class="step-info">
+        <div class="step-line"><span>템포</span><b id="tapBpm">-- BPM</b></div>
+        <div class="step-line"><span>탭 수</span><b id="tapCount">0</b></div>
+        <div class="step-line"><span>판정</span><b id="tapClass">-</b></div>
+        <div class="speed-bar"><div class="speed-marks" id="speedMarks"></div><div class="speed-needle" id="speedNeedle"></div></div>
+        <div class="step-actions">
+          <button id="tapReset" class="ghost-btn sm">초기화 <kbd>F9</kbd></button>
+          <button id="tapCalib" class="ghost-btn sm" title="지금 탭한 템포를 기본 유령 속도 1.7 m/s로 맞춥니다">1.7로 보정</button>
+        </div>
+      </div>
+    </div>
+    <details class="settings">
+      <summary>속도 설정</summary>
+      <label>유령 속도 배율(커스텀 난이도) <select id="speedMul">
+        <option value="0.5">50%</option><option value="0.75">75%</option><option value="1" selected>100%</option><option value="1.25">125%</option><option value="1.5">150%</option>
+      </select></label>
+      <label>발걸음당 거리(m) <input id="stepLen" type="number" step="0.01" min="0.3" max="2"></label>
+      <p class="hint">시야 가속 전, 헌팅 첫 몇 초의 발소리를 재는 게 가장 정확해요.</p>
+    </details>
+  </section>
+
+  <!-- 결과 -->
+  <section class="panel result-panel">
+    <h2>예상 유령 <small id="resultSummary"></small></h2>
+    <div id="nextEvidence" class="next-ev"></div>
+    <div id="candidates"></div>
+    <details class="eliminated">
+      <summary id="elimSummary">제외된 유령</summary>
+      <div id="eliminated"></div>
+    </details>
+  </section>
+
+  <!-- 정황 증거 -->
+  <section class="panel">
+    <h2>정황 증거 <small>확인한 것만 체크</small></h2>
+    <div id="obsList"></div>
+  </section>
+</main>
+
+<script src="ghosts.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

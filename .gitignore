@@ -1,0 +1,4 @@
+node_modules/
+dist/
+배포/*.exe
+배포/*.zip

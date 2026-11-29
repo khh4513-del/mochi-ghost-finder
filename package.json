@@ -1,0 +1,87 @@
+{
+  "name": "mochi-ghost-finder",
+  "productName": "모치의 귀신 파인더",
+  "version": "1.2.0",
+  "description": "모치의 귀신 파인더 - Phasmophobia 유령 분석 오버레이",
+  "author": "Mochi",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "icon": "electron build/make-icon.js",
+    "dist": "electron-builder --win --x64 --publish never",
+    "release": "electron-builder --win --x64 --publish always",
+    "dist:mac": "electron-builder --mac --publish never"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.mochi.ghostfinder",
+    "productName": "모치의 귀신 파인더",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**/*",
+      "!src/demo.html",
+      "build/icon.png"
+    ],
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "khh4513-del",
+        "repo": "mochi-ghost-finder",
+        "releaseType": "release"
+      }
+    ],
+    "win": {
+      "icon": "build/icon.png",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "mac": {
+      "icon": "build/icon.png",
+      "category": "public.app-category.games",
+      "identity": "-",
+      "target": [
+        { "target": "dmg", "arch": ["arm64", "x64"] },
+        { "target": "zip", "arch": ["arm64", "x64"] }
+      ],
+      "artifactName": "MochiGhostFinder-Mac-${version}-${arch}.${ext}"
+    },
+    "dmg": {
+      "artifactName": "MochiGhostFinder-Mac-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "모치의 귀신 파인더",
+      "artifactName": "MochiGhostFinder-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "MochiGhostFinder-Portable-${version}.${ext}"
+    }
+  }
+}
