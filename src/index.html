@@ -42,6 +42,29 @@
     <div class="ev-grid" id="evGrid"></div>
   </section>
 
+  <!-- 향초 타이머 -->
+  <section class="panel">
+    <h2>향초 타이머 <small>유령에게 향초를 맞히면 <kbd>F6</kbd>, 헌팅이 시작되면 <kbd>F5</kbd></small></h2>
+    <div class="smudge-box">
+      <div class="smudge-top">
+        <span class="smudge-time" id="smudgeTime">0:00</span>
+        <span class="smudge-phase" id="smudgePhase">향초를 맞히고 시작을 누르세요</span>
+      </div>
+      <div class="smudge-bar"><div class="smudge-fill" id="smudgeFill"></div>
+        <span class="smudge-mark" style="left:33.33%"><em>60 데몬</em></span>
+        <span class="smudge-mark" style="left:50%"><em>90 일반</em></span>
+        <span class="smudge-mark end" style="left:100%"><em>180 스피릿</em></span>
+        <span class="smudge-hunt" id="smudgeHunt" hidden></span>
+      </div>
+      <div class="smudge-result" id="smudgeResult"></div>
+      <div class="step-actions">
+        <button id="smudgeStart" class="ghost-btn sm">🕯 향초 맞힘 <kbd>F6</kbd></button>
+        <button id="smudgeHuntBtn" class="ghost-btn sm" disabled>👻 헌팅 시작됨 <kbd>F5</kbd></button>
+        <button id="smudgeStop" class="ghost-btn sm" disabled>정지</button>
+      </div>
+    </div>
+  </section>
+
   <!-- 발소리 -->
   <section class="panel">
     <h2>발소리 분석 <small>헌팅 중 발소리에 맞춰 <kbd>F8</kbd> / 버튼 탭</small></h2>

@@ -206,3 +206,29 @@ body.compact .compact-view {
 .obs.checked { background: rgba(79,216,255,.1); color: var(--ice); }
 .obs.t-only .tag { color: var(--cyan); }
 .obs.t-exclude .tag { color: var(--bad); }
+
+/* ---------- 향초 타이머 ---------- */
+.smudge-top { display: flex; align-items: baseline; gap: 10px; }
+.smudge-time { font-size: 26px; font-weight: 700; color: var(--ice); font-variant-numeric: tabular-nums; text-shadow: var(--glow); min-width: 64px; }
+.smudge-phase { font-size: 12px; color: var(--dim); }
+.smudge-phase.p0 { color: var(--good); }
+.smudge-phase.p1 { color: var(--warn); }
+.smudge-phase.p2 { color: var(--cyan); }
+.smudge-phase.p3 { color: var(--text); }
+.smudge-bar { position: relative; height: 10px; margin: 8px 0 18px; border-radius: 5px; background: rgba(59,139,255,.12); border: 1px solid var(--line); }
+.smudge-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 5px; background: linear-gradient(90deg, #1b3a7a, #2a6fd6 50%, #4fd8ff); }
+.smudge-mark { position: absolute; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; background: var(--line2); }
+.smudge-mark em { position: absolute; top: 15px; left: 50%; transform: translateX(-50%); font-style: normal; font-size: 9px; color: var(--dim); white-space: nowrap; }
+.smudge-mark.end em { left: auto; right: 0; transform: none; }
+.smudge-hunt { position: absolute; top: -5px; bottom: -5px; width: 3px; margin-left: -1.5px; border-radius: 2px; background: var(--bad); box-shadow: 0 0 8px var(--bad); }
+.smudge-result { font-size: 12px; min-height: 0; }
+.smudge-result:not(:empty) { margin-top: 2px; padding: 6px 8px; border-radius: 6px; background: rgba(59,139,255,.1); border: 1px solid var(--line); }
+.smudge-result b { color: var(--good); }
+.smudge-result.warn b { color: var(--warn); }
+.smudge-box .step-actions { margin-top: 8px; }
+.ghost-btn:disabled { opacity: .4; cursor: default; }
+.smudge-box.flash .smudge-time { animation: smudgeFlash .6s ease 3; }
+@keyframes smudgeFlash { 50% { color: #fff; text-shadow: 0 0 18px var(--cyan); } }
+.cv-smudge { margin-top: 4px; font-size: 11px; color: var(--text); }
+.cv-smudge b { color: var(--ice); font-variant-numeric: tabular-nums; }
+.cv-smudge .p1 { color: var(--warn); } .cv-smudge .p2 { color: var(--cyan); } .cv-smudge .p0 { color: var(--good); }

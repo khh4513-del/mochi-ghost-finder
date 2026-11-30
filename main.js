@@ -113,6 +113,8 @@ app.whenReady().then(() => {
   globalShortcut.register('F7', () => setCompact(!compact));   // 미니 모드 전환
   globalShortcut.register('F8', () => send('hotkey', 'tap'));  // 발소리 탭
   globalShortcut.register('F9', () => send('hotkey', 'reset'));// 발소리 초기화
+  globalShortcut.register('F6', () => send('hotkey', 'smudge'));// 향초 타이머 시작
+  globalShortcut.register('F5', () => send('hotkey', 'hunt'));  // 향초 후 헌팅 시작 기록
   globalShortcut.register('F10', () => {                       // 창 보이기/숨기기
     if (win.isVisible()) win.hide();
     else { win.showInactive(); win.setAlwaysOnTop(true, 'screen-saver'); }

@@ -53,6 +53,89 @@
   }
   function tapReset() { state.taps = []; render(); }
 
+  // ---------- 향초 타이머 ----------
+  // 향초를 맞은 유령은 일정 시간 헌팅 불가: 데몬 60초 / 일반 90초 / 스피릿 180초 (나무위키 기준)
+  // 버튼을 누르는 반응이 늦으면 실제보다 시간이 짧게 재지므로, 경계 부근(87~90초, 177~180초)은 판단을 보류함
+  const SMUDGE_END = 180;
+  const smudge = { start: null, hunt: null, timer: null, phase: -1 };
+  const smudgeElapsed = () => smudge.start == null ? 0
+    : Math.min(SMUDGE_END, ((smudge.hunt ?? performance.now()) - smudge.start) / 1000);
+  const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+  function smudgePhase(s) {
+    if (s < 60) return { p: 0, t: '🔒 지금은 어떤 유령도 헌팅 못 함' };
+    if (s < 90) return { p: 1, t: '⚠ 데몬만 헌팅 가능' };
+    if (s < 180) return { p: 2, t: '⚠ 스피릿 빼고 모두 헌팅 가능' };
+    return { p: 3, t: '✔ 끝 — 모든 유령 헌팅 가능' };
+  }
+  // 헌팅이 시작된 시간으로 판정하고, 맞는 정황 증거를 자동 체크
+  function smudgeVerdict(s) {
+    if (s < 57) return { warn: true, t: `<b>${Math.floor(s)}초</b>에 헌팅 — 향초가 빗나갔거나 효과가 없었던 것 같아요. 판정하지 않았어요.` };
+    if (s < 87) return { obs: 'smudge_60', t: `<b>${Math.floor(s)}초</b>에 헌팅 → <b>데몬</b>이에요! (미믹이 흉내 냈을 수도 있어요)` };
+    if (s < 90) return { warn: true, t: `<b>${Math.floor(s)}초</b>에 헌팅 — 90초 경계라 데몬인지 확실하지 않아 판정을 보류했어요.` };
+    if (s < 177) return { obs: 'smudge_early', t: `<b>${Math.floor(s)}초</b>에 헌팅 → <b>스피릿이 아니에요.</b> (데몬은 아닐 가능성이 높음)` };
+    return { warn: true, t: `<b>${Math.floor(s)}초</b>에 헌팅 — 180초 근처라 판별할 정보가 없어요.` };
+  }
+  function smudgeStart() {
+    smudge.start = performance.now(); smudge.hunt = null; smudge.phase = 0;
+    clearInterval(smudge.timer);
+    smudge.timer = setInterval(smudgeTick, 250);
+    renderSmudge(); render();
+  }
+  function smudgeTick() {
+    const s = smudgeElapsed();
+    const ph = smudgePhase(s).p;
+    if (ph !== smudge.phase) {             // 60/90/180초가 되면 시간 표시가 깜빡임
+      smudge.phase = ph;
+      const box = document.querySelector('.smudge-box');
+      box.classList.remove('flash'); void box.offsetWidth; box.classList.add('flash');
+      if (isCompact()) render();
+    }
+    if (s >= SMUDGE_END) clearInterval(smudge.timer);
+    renderSmudge();
+    if (isCompact()) renderCompactSmudge();
+  }
+  function smudgeHunt() {
+    if (smudge.start == null || smudge.hunt != null) return;
+    smudge.hunt = performance.now();
+    clearInterval(smudge.timer);
+    const v = smudgeVerdict(smudgeElapsed());
+    if (v.obs) { state.obs.add(v.obs); renderObs(); }
+    renderSmudge(); render();
+  }
+  function smudgeStop() {
+    clearInterval(smudge.timer);
+    smudge.start = null; smudge.hunt = null; smudge.phase = -1;
+    renderSmudge(); render();
+  }
+  function renderSmudge() {
+    const s = smudgeElapsed();
+    const on = smudge.start != null;
+    $('smudgeTime').textContent = fmt(s);
+    $('smudgeFill').style.width = `${(s / SMUDGE_END) * 100}%`;
+    const ph = on ? smudgePhase(s) : { p: '', t: '향초를 맞히고 시작을 누르세요' };
+    $('smudgePhase').textContent = on && smudge.hunt != null ? '헌팅 기록됨' : ph.t;
+    $('smudgePhase').className = `smudge-phase ${on && smudge.hunt == null ? 'p' + ph.p : ''}`;
+    $('smudgeHunt').hidden = smudge.hunt == null;
+    $('smudgeHunt').style.left = `${(s / SMUDGE_END) * 100}%`;
+    const v = on && smudge.hunt != null ? smudgeVerdict(s) : null;
+    $('smudgeResult').innerHTML = v ? v.t : '';
+    $('smudgeResult').classList.toggle('warn', !!(v && v.warn));
+    $('smudgeStart').innerHTML = `🕯 ${on ? '다시 시작' : '향초 맞힘'} <kbd>F6</kbd>`;
+    $('smudgeHuntBtn').disabled = !on || smudge.hunt != null || s >= SMUDGE_END;
+    $('smudgeStop').disabled = !on;
+  }
+  function compactSmudgeHTML() {
+    if (smudge.start == null) return '';
+    const s = smudgeElapsed();
+    if (smudge.hunt != null) return `🕯 ${smudgeVerdict(s).t}`;
+    const ph = smudgePhase(s);
+    return `🕯 <b>${fmt(s)}</b> <span class="p${ph.p}">${ph.t}</span>`;
+  }
+  function renderCompactSmudge() {
+    const el = document.querySelector('#compact .cv-smudge');
+    if (el) el.innerHTML = compactSmudgeHTML();
+  }
+
   function speedOptions(g) {
     const s = g.speed;
     if (s.any) return '모든 속도(흉내)';
@@ -189,11 +272,12 @@
       ${alive.length > 1 || !alive.length ? `<ul class="cv-list">${list}</ul>` : `<div class="cv-more">💡 ${alive[0].g.tip}</div>`}
       ${alive.length > MAX ? `<div class="cv-more">외 ${alive.length - MAX}종…</div>` : ''}
       ${next ? `<div class="cv-next">다음 확인: <b>${next}</b></div>` : ''}
+      ${smudge.start != null ? `<div class="cv-smudge">${compactSmudgeHTML()}</div>` : ''}
       ${updateState.state === 'ready' ? `<div class="cv-update">🔄 새 버전 ${updateState.version} 준비됨 · 끌 때 자동 적용</div>` : ''}
       ${updateState.state === 'available' ? `<div class="cv-update">✨ 새 버전 ${updateState.version} 나옴 · 전체 모드에서 받기</div>` : ''}
       <div class="cv-keys">${IS_MAC
-        ? 'F7 전체화면 · F8 발소리 · F9 리셋 · ⌃⌥1~7 증거 · ⌃⌥0 새 조사'
-        : 'F7 전체화면 · F8 발소리 · F9 리셋 · Num1~7 증거 · Num0 새 조사'}</div>`;
+        ? 'F6 향초 · F5 헌팅 · F7 전체화면 · F8 발소리 · F9 리셋 · ⌃⌥1~7 증거 · ⌃⌥0 새 조사'
+        : 'F6 향초 · F5 헌팅 · F7 전체화면 · F8 발소리 · F9 리셋 · Num1~7 증거 · Num0 새 조사'}</div>`;
     if (window.phasmo) window.phasmo.fit($('compact').offsetHeight + 2);
   }
   // ---------- 자동 업데이트 알림 ----------
@@ -310,7 +394,8 @@
   function newGame() {
     EV.forEach(e => (state.ev[e.key] = 0));
     state.obs.clear(); state.manualOut.clear(); state.taps = [];
-    renderObs(); render();
+    clearInterval(smudge.timer); smudge.start = null; smudge.hunt = null; smudge.phase = -1;
+    renderSmudge(); renderObs(); render();
   }
 
   // ---------- 이벤트 ----------
@@ -354,11 +439,16 @@
   $('speedMul').value = String(state.speedMul);
   $('speedMul').addEventListener('change', e => { state.speedMul = +e.target.value; saveSettings(); render(); });
   $('resetAll').addEventListener('click', newGame);
+  $('smudgeStart').addEventListener('click', smudgeStart);
+  $('smudgeHuntBtn').addEventListener('click', smudgeHunt);
+  $('smudgeStop').addEventListener('click', smudgeStop);
   // 창이 포커스일 때 키보드 (브라우저로 열었을 때도 동작)
   document.addEventListener('keydown', e => {
     if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
     if (e.code === 'Space' || e.code === 'KeyT' || e.code === 'F8') { e.preventDefault(); if (!e.repeat) tap(); }
     if (e.code === 'F9') tapReset();
+    if (e.code === 'F6' && !window.phasmo) { e.preventDefault(); smudgeStart(); }
+    if (e.code === 'F5' && !window.phasmo) { e.preventDefault(); smudgeHunt(); }
     const m = e.code.match(/^Numpad([0-7])$/);
     if (m && !window.phasmo) { +m[1] === 0 ? newGame() : cycleEvidence(EV[+m[1] - 1].key); }
     if (e.code === 'F7' && !window.phasmo) { e.preventDefault(); setMode(isCompact() ? 'full' : 'compact'); }
@@ -371,6 +461,8 @@
       if (k === 'tap') tap();
       else if (k === 'reset') tapReset();
       else if (k === 'newgame') newGame();
+      else if (k === 'smudge') smudgeStart();
+      else if (k === 'hunt') smudgeHunt();
       else if (k.startsWith('ev')) cycleEvidence(EV[+k.slice(2) - 1].key);
     });
     api.onMode(setMode);
