@@ -232,3 +232,13 @@ body.compact .compact-view {
 .cv-smudge { margin-top: 4px; font-size: 11px; color: var(--text); }
 .cv-smudge b { color: var(--ice); font-variant-numeric: tabular-nums; }
 .cv-smudge .p1 { color: var(--warn); } .cv-smudge .p2 { color: var(--cyan); } .cv-smudge .p0 { color: var(--good); }
+/* ---------- 설정 창 ---------- */
+#settingsBtn { -webkit-app-region: no-drag; margin-left: auto; margin-right: 4px; font-size: 14px; }
+.modal { position: fixed; inset: 0; z-index: 50; display: flex; align-items: flex-start; justify-content: center; padding-top: 56px; background: rgba(2, 6, 14, .6); backdrop-filter: blur(2px); }
+.modal[hidden], body.compact .modal { display: none; }
+.modal-box { width: min(340px, calc(100% - 24px)); background: var(--bg1, #0a1730); border: 1px solid var(--line2); border-radius: 10px; padding: 12px 14px 14px; box-shadow: 0 10px 40px rgba(0,0,0,.6), var(--glow); }
+.modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; color: var(--cyan); font-size: 13px; }
+.set-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); }
+.set-label { font-size: 12px; font-weight: 700; color: var(--text); }
+#langSeg button { width: auto; padding: 0 10px; font-size: 12px; }
+.modal-box .hint { font-size: 11px; }

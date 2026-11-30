@@ -51,6 +51,11 @@ Phasmophobia(파스모포비아)를 하면서 화면 구석에 띄워 두는 **�
 
 맥에서는 숫자패드 대신 `Control` + `Option` + `1`~`7` / `0`도 쓸 수 있어요. 맥북은 F키를 `fn`과 같이 눌러 주세요.
 
+## 언어 · Language
+
+기본은 한국어예요. 제목줄의 **⚙ 설정**에서 **English**로 바꿀 수 있어요.
+Korean by default — click **⚙ (Settings)** in the title bar and choose **English** under "언어 · Language".
+
 ## 향초 타이머
 
 향초를 맞은 유령은 한동안 헌팅을 못 해요. **데몬 60초 · 일반 90초 · 스피릿 180초**.

@@ -1,7 +1,7 @@
 {
   "name": "mochi-ghost-finder",
   "productName": "모치의 귀신 파인더",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "모치의 귀신 파인더 - Phasmophobia 유령 분석 오버레이",
   "author": "Mochi",
   "main": "main.js",
